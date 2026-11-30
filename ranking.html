@@ -1,68 +1,152 @@
 <!DOCTYPE html>
-<html lang="ko"><head>
+<html lang="ko">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>집중 스터디 트래커 - 공부 시간 기록 및 관리</title>
+  <title>공부 시간 랭킹</title>
   <!-- Tailwind CSS 로드 -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts (Pretendard / Noto Sans KR) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <!-- Tone.js (뽀모도로 타이머 종료 알림음용) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans KR"', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-<style data-studio="css">
-:root{--st-accent:#e2557a}
-.st-nav{position:sticky;top:0;z-index:50;width:100%;box-sizing:border-box;background:#fff;background:rgba(255,255,255,.93);backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,0,0,.08)}
-.st-nav-in{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 12px;max-width:960px;margin:0 auto}
-.st-nav-a{display:inline-block;padding:8px 14px;border-radius:999px;text-decoration:none;color:#333;font-weight:700;font-size:15px;line-height:1.2}
-.st-nav-a:hover{background:rgba(0,0,0,.06)}
-.st-nav-a.is-on{background:var(--st-accent);color:#fff}
-.st-sec{box-sizing:border-box;width:100%;max-width:960px;margin:24px auto;padding:20px}
-.st-h{font-size:1.6rem;font-weight:800;line-height:1.3;margin:0 0 12px}
-.st-p{font-size:1rem;line-height:1.75;margin:0 0 12px}
-.st-btn{display:inline-block;padding:12px 22px;border-radius:12px;background:var(--st-accent);color:#fff!important;text-decoration:none;font-weight:700;font-size:1rem;line-height:1.2;border:0;cursor:pointer;margin:4px}
-.st-btn:hover{filter:brightness(1.08)}
-</style></head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-200 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+  <!-- Google Fonts (Noto Sans KR) -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --st-accent: #e2557a; }
+    body { font-family: 'Noto Sans KR', sans-serif; }
+    .st-nav { position: sticky; top: 0; z-index: 50; width: 100%; background: rgba(255, 255, 255, .93); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(0, 0, 0, .08); }
+    .st-nav-in { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; padding: 10px 12px; max-width: 960px; margin: 0 auto; }
+    .st-nav-a { display: inline-block; padding: 8px 14px; border-radius: 999px; text-decoration: none; color: #333; font-weight: 700; font-size: 15px; }
+    .st-nav-a:hover { background: rgba(0, 0, 0, .06); }
+    .st-nav-a.is-on { background: var(--st-accent); color: #fff; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen">
 
-<nav class="st-nav" data-studio="nav">
-  <div class="st-nav-in">
-    <a class="st-nav-a is-on" href="index.html">홈</a>
-    <a class="st-nav-a" href="ranking.html">랭킹</a>
-    <a class="st-nav-a" href="memo.html">메모장</a>
-  </div>
-</nav>
-
-<main class="max-w-xl mx-auto px-4 py-8">
-  <div class="text-center mb-8">
-    <h1 class="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">📚 공부 시간 랭킹 메인</h1>
-    <p class="text-sm text-slate-500 dark:text-slate-400">상단 메뉴의 '랭킹' 페이지로 이동하여 공부 시간 순위를 확인하고 기록해 보세요.</p>
-  </div>
-
-  <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-700 text-center">
-    <p class="text-base font-bold text-slate-700 dark:text-slate-200 mb-4">원하시는 메뉴를 선택하세요</p>
-    <div class="flex justify-center gap-3">
-      <a href="ranking.html" class="px-5 py-3 rounded-xl bg-[#e2557a] text-white font-bold text-sm shadow-md hover:brightness-110 transition">
-        🏆 랭킹 보러 가기
-      </a>
-      <a href="memo.html" class="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-700 transition">
-        📝 메모장
-      </a>
+  <!-- 상단 네비게이션 -->
+  <nav class="st-nav">
+    <div class="st-nav-in">
+      <a class="st-nav-a" href="index.html">홈</a>
+      <a class="st-nav-a is-on" href="ranking.html">랭킹</a>
+      <a class="st-nav-a" href="memo.html">메모장</a>
     </div>
-  </div>
-</main>
+  </nav>
 
-</body></html>
+  <!-- 메인 컨텐츠 영역 -->
+  <main class="max-w-xl mx-auto px-4 py-8">
+    <h1 class="text-xl font-extrabold text-slate-900 dark:text-white mb-1">📚 공부 시간 랭킹</h1>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">이름과 공부 시간을 입력하면 자동으로 순위가 정렬됩니다.</p>
+
+    <!-- 입력 폼 -->
+    <form id="study-form" class="flex flex-col sm:flex-row gap-2 mb-6">
+      <input type="text" id="user-name" required placeholder="이름"
+        class="flex-1 px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#e2557a]">
+      
+      <div class="flex items-center gap-1 justify-center">
+        <input type="number" id="study-hours" min="0" max="24" placeholder="0"
+          class="w-16 px-2.5 py-2.5 text-sm text-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#e2557a]">
+        <span class="text-xs font-bold text-slate-500">시간</span>
+        
+        <input type="number" id="study-mins" min="0" max="59" placeholder="0"
+          class="w-16 px-2.5 py-2.5 text-sm text-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-[#e2557a]">
+        <span class="text-xs font-bold text-slate-500">분</span>
+      </div>
+
+      <button type="submit"
+        class="px-5 py-2.5 rounded-xl bg-[#e2557a] text-white text-sm font-bold hover:brightness-110 transition cursor-pointer">
+        추가
+      </button>
+    </form>
+
+    <!-- 순위 리스트 출력 영역 -->
+    <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700 shadow-sm overflow-hidden">
+      <ul id="rank-list" class="divide-y divide-slate-100 dark:divide-slate-700">
+        <!-- 자바스크립트로 동적 생성됨 -->
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'study_time_ranking_v1';
+
+    // 기본 예시 데이터
+    let records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+      { id: 1, name: '김민준', totalMinutes: 380 }, 
+      { id: 2, name: '이서연', totalMinutes: 315 }, 
+      { id: 3, name: '박지훈', totalMinutes: 250 }, 
+      { id: 4, name: '최유진', totalMinutes: 190 }  
+    ];
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    function formatTime(mins) {
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      if (h > 0 && m > 0) return `${h}시간 ${m}분`;
+      if (h > 0) return `${h}시간`;
+      return `${m}분`;
+    }
+
+    function render() {
+      const list = document.getElementById('rank-list');
+      // 공부 시간 내림차순 정렬
+      const sorted = [...records].sort((a, b) => b.totalMinutes - a.totalMinutes);
+
+      if (sorted.length === 0) {
+        list.innerHTML = `<li class="py-10 text-center text-sm text-slate-400">등록된 기록이 없습니다.</li>`;
+        return;
+      }
+
+      let currentRank = 1;
+      list.innerHTML = sorted.map((item, idx) => {
+        if (idx > 0 && item.totalMinutes < sorted[idx - 1].totalMinutes) {
+          currentRank = idx + 1;
+        }
+
+        const medal = currentRank === 1 ? '🥇' : currentRank === 2 ? '🥈' : currentRank === 3 ? '🥉' : `${currentRank}위`;
+
+        return `
+          <li class="flex items-center justify-between px-5 py-3.5 hover:bg-slate-50 dark:hover:bg-slate-700/40 transition">
+            <div class="flex items-center gap-3.5">
+              <span class="w-8 text-center font-extrabold ${currentRank <= 3 ? 'text-lg' : 'text-slate-400 text-sm'}">${medal}</span>
+              <span class="font-bold text-slate-800 dark:text-white">${item.name}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-extrabold text-[#e2557a] text-sm">${formatTime(item.totalMinutes)}</span>
+              <button onclick="removeRecord(${item.id})" class="text-xs text-slate-300 hover:text-rose-500 transition cursor-pointer" title="삭제">✕</button>
+            </div>
+          </li>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('study-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('user-name').value.trim();
+      const hours = parseInt(document.getElementById('study-hours').value || '0', 10);
+      const mins = parseInt(document.getElementById('study-mins').value || '0', 10);
+      const totalMinutes = hours * 60 + mins;
+
+      if (!name || totalMinutes <= 0) {
+        alert('이름과 1분 이상의 공부 시간을 입력해 주세요.');
+        return;
+      }
+
+      records.push({ id: Date.now(), name, totalMinutes });
+      save();
+      render();
+
+      document.getElementById('user-name').value = '';
+      document.getElementById('study-hours').value = '';
+      document.getElementById('study-mins').value = '';
+    });
+
+    function removeRecord(id) {
+      records = records.filter(r => r.id !== id);
+      save();
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
