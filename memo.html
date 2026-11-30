@@ -1,30 +1,21 @@
 <!DOCTYPE html>
 <html lang="ko"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>메모장</title>
-  <!-- Tailwind CSS 로드 -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts (Pretendard / Noto Sans KR) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <!-- Tone.js (뽀모도로 타이머 종료 알림음용) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans KR"', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공유 메모장</title>
+
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap");body{margin:0;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}main{max-width:760px;margin:0 auto;padding:20px 14px 40px}*{box-sizing:border-box}img{max-width:100%}body.tp-news{background:#fff;color:#111;font-family:"Nanum Myeongjo",serif}
+.tp-news .st-hero{background:none;border-top:4px double #111;border-bottom:4px double #111;border-radius:0;padding:26px 8px}
+.tp-news .st-hero .st-h{font-size:2.6rem;font-weight:800;letter-spacing:2px}.tp-news .tp-date{font-size:.8rem;letter-spacing:2px;color:#555;margin:0 0 6px}
+.tp-news .st-h{font-weight:800}.tp-news .st-sec>.st-h{border-bottom:2px solid #111;padding-bottom:6px}
+.tp-news .st-btn{border-radius:0}
+.tp-news .st-cards{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0}
+.tp-news .st-card{border:0;border-right:1px solid #bbb;border-radius:0;box-shadow:none;background:none;padding:6px 16px}.tp-news .st-card:last-child{border-right:0}
+.tp-news .st-ico{font-size:.8rem;color:var(--st-accent);font-weight:800;letter-spacing:2px}.tp-news .st-foot{border-top:1px solid #111;margin-top:20px}
+</style>
 <style data-studio="css">
-:root{--st-accent:#e2557a}
+:root{--st-accent:#b3001b}
 .st-nav{position:sticky;top:0;z-index:50;width:100%;box-sizing:border-box;background:#fff;background:rgba(255,255,255,.93);backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,0,0,.08)}
 .st-nav-in{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px 12px;max-width:960px;margin:0 auto}
 .st-nav-a{display:inline-block;padding:8px 14px;border-radius:999px;text-decoration:none;color:#333;font-weight:700;font-size:15px;line-height:1.2}
@@ -168,50 +159,39 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
 .st-editing dialog.st-modal{display:block;position:static;margin:12px auto;outline:2px dashed rgba(0,0,0,.25)}
 .st-editing .st-embed iframe{pointer-events:none}
 </style></head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-200 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white">
+<body class="tp-news">
 <nav class="st-nav" data-studio="nav">
   <div class="st-nav-in">
-    <a class="st-nav-a" href="index.html">홈</a>
+    <a class="st-nav-a" href="index.html">공부 시간</a>
+    <a class="st-nav-a" href="ranking.html">체크리스트</a>
     <a class="st-nav-a is-on" href="memo.html">공유 메모장</a>
-    <a class="st-nav-a" href="ranking.html">랭킹</a>
   </div>
 </nav>
 
-<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-  <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">메모장</h1>
-  
-  <div class="st-dset">
-    <form class="st-sec st-dform" data-st="dform" data-tab="기록장" data-api="https://script.google.com/macros/s/AKfycbyvYYt3BRSr3GGE_zaGDL_3CTowaXYg7oHGxWBL2qo3-gmvoVYChkeHYvU9EWhXoh8ALg/exec">
-      <h2 class="st-h">오늘의 기록</h2>
-      <label class="st-fl"><span>날짜</span><input name="날짜" required="" type="date" data-today=""></label>
-      <div class="st-fl" role="radiogroup" aria-label="기분" data-kind="chips">
-        <span>기분</span>
-        <div class="st-rg">
-          <label><input type="radio" name="기분" value="😀"><span>😀</span></label>
-          <label><input type="radio" name="기분" value="🙂"><span>🙂</span></label>
-          <label><input type="radio" name="기분" value="😐"><span>😐</span></label>
-          <label><input type="radio" name="기분" value="😢"><span>😢</span></label>
-          <label><input type="radio" name="기분" value="😡"><span>😡</span></label>
-        </div>
-      </div>
-      <label class="st-fl"><span>내용</span><textarea name="내용" required="" maxlength="500"></textarea></label>
-      <label class="st-fl"><span>비밀 메모 🔒</span><textarea name="_비밀 메모" maxlength="500"></textarea></label>
-      <button class="st-btn st-sub" type="submit">저장하기</button>
-      <p class="st-fmsg" aria-live="polite"></p>
-    </form>
-    <section class="st-sec st-dlist" data-st="dlist" data-tab="기록장" data-api="https://script.google.com/macros/s/AKfycbyvYYt3BRSr3GGE_zaGDL_3CTowaXYg7oHGxWBL2qo3-gmvoVYChkeHYvU9EWhXoh8ALg/exec" data-show="날짜,기분,내용" data-view="card" data-sort="날짜" data-desc="1" data-limit="20" data-search="">
-      <div class="st-dl-top">
-        <h2 class="st-h">지난 기록</h2>
-        <button class="st-dl-rf" type="button">↻ 새로고침</button>
-      </div>
-      <div class="st-dl-out" aria-live="polite"></div>
-    </section>
-    <section class="st-sec st-dstat" data-st="dstat" data-tab="기록장" data-api="https://script.google.com/macros/s/AKfycbyvYYt3BRSr3GGE_zaGDL_3CTowaXYg7oHGxWBL2qo3-gmvoVYChkeHYvU9EWhXoh8ALg/exec" data-calc="count" data-unit="개">
-      <h2 class="st-h">기록한 것</h2>
-      <div class="st-ds-out" aria-live="polite"></div>
-    </section>
-  </div>
-</main>
+<div class="st-dset">
+  <h1 class="st-h">공유 메모장</h1>
+  <p class="st-fmsg" aria-live="polite">공부한 내용을 공유해보세요!<br></p>
+</div>
+<div class="st-dset">
+  <form class="st-sec st-dform" data-st="dform" data-tab="방명록" data-api="https://script.google.com/macros/s/AKfycbzR-2pUndeRJYAvegM5LSNyI5a0pRo5pDhPyfe3GGneu7qQ06RUmNEOLNA0aQbXvW1Ygw/exec">
+    <h2 class="st-h">내용 남기기</h2>
+    <label class="st-fl"><span>이름</span><input name="이름" required="" placeholder="예: 민수" type="text" maxlength="100"></label>
+    <label class="st-fl"><span>내용</span><textarea name="내용" required="" placeholder="하고 싶은 말을 남겨요" maxlength="500"></textarea></label>
+    <button class="st-btn st-sub" type="submit">저장하기</button>
+    <p class="st-fmsg" aria-live="polite"></p>
+  </form>
+  <section class="st-sec st-dlist" data-st="dlist" data-tab="방명록" data-api="https://script.google.com/macros/s/AKfycbzR-2pUndeRJYAvegM5LSNyI5a0pRo5pDhPyfe3GGneu7qQ06RUmNEOLNA0aQbXvW1Ygw/exec" data-show="이름,내용,createdAt" data-view="bubble" data-sort="createdAt" data-desc="1" data-limit="20" data-search="">
+    <div class="st-dl-top">
+      <h2 class="st-h">친구들이 남긴 글</h2>
+      <button class="st-dl-rf" type="button">↻ 새로고침</button>
+    </div>
+    <div class="st-dl-out" aria-live="polite"></div>
+  </section>
+  <section class="st-sec st-dstat" data-st="dstat" data-tab="방명록" data-api="https://script.google.com/macros/s/AKfycbzR-2pUndeRJYAvegM5LSNyI5a0pRo5pDhPyfe3GGneu7qQ06RUmNEOLNA0aQbXvW1Ygw/exec" data-calc="count" data-unit="개">
+    <h2 class="st-h">지금까지 남긴 글</h2>
+    <div class="st-ds-out" aria-live="polite"></div>
+  </section>
+</div>
 
 
 <script data-studio="js">
